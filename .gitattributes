@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+web/vendor/** -text
+web/assets/*-OFL.txt -text
+web/vendor/*.min.js linguist-vendored
+web/assets/icons.js linguist-vendored

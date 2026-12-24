@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f1d" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>SheetRecon — Local spreadsheet reconciliation</title>
+    <meta
+      name="description"
+      content="100% Client-Side Multi-Sheet Reconciliation &amp; Data Audit — Your Financial Data Never Leaves Your Browser. Compare Excel and CSV files with compound keys and amount tolerances."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="site.css" />
+
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap between">
+        <div class="brand">
+          <img alt="" src="assets/mark.svg" width="35" height="35" /><span>SyncCraft</span> SheetRecon
+          <b>MIT</b>
+        </div>
+        <div class="toolbar">
+          <span class="local"><i data-i="ShieldCheck"></i>Local only</span>
+          <button data-action="help" class="help quiet" aria-label="How it works">
+            <i data-i="CircleHelp"></i><span>How it works</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="landing">
+        <section class="hero">
+          <div class="lead">
+            <div class="tag"><span></span>Local reconciliation workspace</div>
+            <h1>Reconcile spreadsheets.<br /><em>See what’s off.</em></h1>
+            <p>
+              Match ledger entries to payments, spot discrepancies and trace each exception back to its
+              row. Your financial data never leaves your browser.
+            </p>
+            <button data-action="sample" id="sample" class="btn main">
+              <i data-i="Play"></i>Load Sample Finance Dataset
+            </button>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 560 306" fill="none" class="traces">
+              <defs>
+                <linearGradient id="wire">
+                  <stop stop-color="#61edcc" />
+                  <stop offset="1" stop-color="#86acff" />
+                </linearGradient>
+                <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <circle cx="1.5" cy="1.5" r="1.1" fill="#799ed8" opacity=".35" />
+                </pattern>
+              </defs>
+              <rect width="560" height="306" fill="url(#grid)" />
+              <g stroke="#21385c" stroke-width="1.2">
+                <path d="M1 76h98l35 35h331l29-29h65M1 225h57l26-26h384l39 39h53M22 164h52M512 137h46" />
+              </g>
+              <g stroke-width="2.2">
+                <path id="route1" d="M198 109C285 109 265 151 357 151" stroke="url(#wire)" />
+                <path d="M198 151C285 151 265 193 357 193" stroke="#ffaf69" stroke-dasharray="5 5" />
+                <path d="M198 193C285 193 265 235 357 235" stroke="url(#wire)" />
+              </g>
+            </svg>
+            <div class="slip first">
+              <div><i data-i="FileSpreadsheet"></i> Ledger</div>
+              <div><s></s>$1,240.00</div>
+              <div class="orange"><s></s>$860.00</div>
+              <div><s></s>$325.00</div>
+            </div>
+            <div class="slip second">
+              <div><i data-i="Rows3"></i> Bank</div>
+              <div><s></s>$1,240.00</div>
+              <div class="orange"><s></s>$845.00</div>
+              <div><s></s>$325.00</div>
+            </div>
+            <span class="judge j1"><i data-i="Check"></i></span><span class="judge j2">−$15</span
+            ><span class="judge j3"><i data-i="Check"></i></span>
+          </div>
+        </section>
+        <section class="upload-box" id="dropzone">
+          <div class="between zone-head">
+            <div>
+              <h2>Start with your files</h2>
+              <p>Drop both sides together or select the files for each side.</p>
+            </div>
+            <button class="quiet" data-action="options">
+              <i data-i="Settings2"></i> Import settings
+            </button>
+          </div>
+          <div class="targets">
+            <button class="drop" id="drop-s" data-side="s">
+              <span class="file-ico"><i data-i="FileSpreadsheet"></i></span
+              ><span><b>Source</b><small>Ledger or ERP export</small></span
+              ><span class="choose"><i data-i="Plus"></i> Add files</span>
+            </button>
+            <div class="join"><i data-i="ArrowLeftRight"></i></div>
+            <button class="drop target" id="drop-t" data-side="t">
+              <span class="file-ico"><i data-i="Rows3"></i></span
+              ><span><b>Target</b><small>Bank, Stripe or invoice export</small></span
+              ><span class="choose"><i data-i="Plus"></i> Add files</span>
+            </button>
+          </div>
+          <div class="upload-foot">
+            <span><i data-i="Files"></i> XLSX, XLS or CSV · Multiple files and sheets</span
+            ><span><i data-i="LockKeyhole"></i> No uploads or sign-in</span>
+          </div>
+        </section>
+      </div>
+      <section id="workspace" hidden>
+        <div class="between workhead">
+          <div class="row">
+            <h1>Reconciliation</h1>
+            <span id="mode"></span>
+          </div>
+          <div class="row">
+            <button class="quiet" id="restart" data-action="reset">
+              <i data-i="RotateCcw"></i>Start over
+            </button>
+            <button class="btn main" id="export" data-action="export">
+              <i data-i="Download"></i>Export report<i data-i="ChevronDown"></i>
+            </button>
+          </div>
+        </div>
+        <div class="sources" id="sources"></div>
+        <div id="waiting" hidden></div>
+        <div id="results" hidden>
+          <div id="metrics"></div>
+          <section class="panel ledger">
+            <div class="tabs" id="tabs" aria-label="Reconciliation categories"></div>
+            <div class="search-tools">
+              <label class="search"
+                ><i data-i="Search"></i
+                ><input
+                  id="search"
+                  placeholder="Search records"
+                  type="search"
+                  aria-label="Search current view"
+                  autocomplete="off"
+              /></label>
+              <label class="select-filter"
+                ><i data-i="ListFilter"></i
+                ><select id="filter" aria-label="Filter status"></select
+              ></label>
+              <span class="tip" id="tip"></span>
+            </div>
+            <div id="table"></div>
+            <div id="pager"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap between">
+      <span>© 2026 SyncCraftAI</span>
+      <div class="row">
+        <button data-action="privacy">Privacy</button><button data-action="help">How it works</button
+        ><button data-action="terms">Terms</button>
+      </div>
+    </footer>
+    <input type="file" id="files" multiple accept=".xlsx,.xls,.csv" hidden />
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="dialog-head between">
+        <h2 id="modal-title"></h2>
+        <button class="icon-btn" data-action="close" aria-label="Close"><i data-i="X"></i></button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <div id="notice" role="alert" hidden></div>
+    <div id="busy" role="status" hidden>
+      <div><span></span><b></b></div>
+    </div>
+    <div id="drag" hidden>
+      <div>
+        <i data-i="Upload"></i><b>Drop files to import</b><small>Processed on this device</small>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to run the local reconciliation engine.</noscript>
+  </body>
+</html>
