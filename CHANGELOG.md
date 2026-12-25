@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] — v1.1.0 roadmap
+
+Planned, tracked in open issues; not yet released.
+
+- Settlement-lag fuzzy date matching: optionally match ledger and payment rows whose dates differ by up to ±N days ([#1](https://github.com/synccraftai/sheetrecon/issues/1)).
+- Multi-currency FX tolerance rules: match amounts across currencies within a configurable exchange-rate tolerance ([#2](https://github.com/synccraftai/sheetrecon/issues/2)).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes and [SECURITY.md](SECURITY.md) for the privacy model and vulnerability reporting.
+
 ## [1.0.0] — 2026-12-24
 
 First community release of SheetRecon.
